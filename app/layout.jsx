@@ -1,5 +1,38 @@
-import './globals.css';
-const base=process.env.NEXT_PUBLIC_SITE_URL || 'https://final-wedding-invitation-three.vercel.app';
-export const metadata={metadataBase:new URL(base),title:'Vishal & Sahana — Wedding Invitation',description:'You are invited. Tap to open your wedding invitation.',openGraph:{title:"And so, our forever begins…",description:'A little surprise awaits you. Tap to unfold your invitation.',url:base,type:'website',images:[{url:'/og-image.jpg',width:1200,height:630}]},twitter:{card:'summary_large_image',images:['/og-image.jpg']}};
-export const viewport={themeColor:'#15191b'};
-export default function RootLayout({children}){return <html lang="en"><body>{children}</body></html>}
+export const metadata = {
+  metadataBase: new URL(
+    "https://vishal-sahana-wedding-invitation.vercel.app"
+  ),
+
+  title: "And so, our forever begins...",
+
+  description:
+    "A little surprise awaits you. Tap to unfold your invitation.",
+
+  openGraph: {
+    title: "And so, our forever begins...",
+    description:
+      "A little surprise awaits you. Tap to unfold your invitation.",
+    url: "https://vishal-sahana-wedding-invitation.vercel.app/",
+    siteName: "Vishal & Sahana Wedding Invitation",
+    type: "website",
+    locale: "en_IN",
+
+    images: [
+      {
+        url: "https://vishal-sahana-wedding-invitation.vercel.app/og-photo.jpeg",
+        type: "image/jpeg",
+        alt: "Vishal & Sahana Wedding Invitation",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "And so, our forever begins...",
+    description:
+      "A little surprise awaits you. Tap to unfold your invitation.",
+    images: [
+      "https://vishal-sahana-wedding-invitation.vercel.app/og-photo.jpeg",
+    ],
+  },
+};
