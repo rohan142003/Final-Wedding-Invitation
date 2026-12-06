@@ -143,12 +143,55 @@ html,body{width:100%;max-width:100%;overflow:hidden;overscroll-behavior:none}
 .env .flap {z-index:4;transform:rotateX(0deg);transform-origin:top center;backface-visibility:hidden;filter:none;transition:none;pointer-events:none;}
 .env .seal {z-index:5;animation:none;transition:opacity 220ms ease,transform 220ms ease;}
 .env.open .seal {opacity:0;transform:translate(-50%,-50%) scale(.88);}
-.env.open .flap {z-index:4;transform:rotateX(180deg);transition:transform 850ms cubic-bezier(.45,0,.25,1) 160ms;}
-.env.open .flapRear {transform:rotateX(0deg);transition:transform 850ms cubic-bezier(.45,0,.25,1) 160ms;}
-.env.open .letter {z-index:2;opacity:1;visibility:visible;transform:translate3d(0,-82%,0);transition:transform 1050ms cubic-bezier(.25,.65,.3,1) 1010ms;}
+.env.open .flap {z-index:4;transform:rotateX(180deg);transition:transform 780ms cubic-bezier(.42,0,.25,1) 100ms;}
+.env.open .flapRear {transform:rotateX(0deg);transition:transform 780ms cubic-bezier(.42,0,.25,1) 100ms;}
+.env.open .letter {z-index:2;opacity:1;visibility:visible;transform:translate3d(0,-82%,0);transition:transform 1050ms cubic-bezier(.22,.61,.36,1) 650ms;}
 #tip {min-height:1.5em;transition:opacity 200ms ease;}
 #tip.opening {opacity:0;}
 #welcomeSub {visibility:visible;opacity:0;transform:translateY(6px);transition:none;}
-#welcomeSub.revealed {opacity:1;transform:translateY(0);transition:opacity 450ms ease 2050ms,transform 450ms ease 2050ms;}
+#welcomeSub.revealed {opacity:1;transform:translateY(0);transition:opacity 450ms ease 1650ms,transform 450ms ease 1650ms;}
 @media(max-height:500px){.env{margin-top:clamp(50px,13dvh,80px)}}
 @media(prefers-reduced-motion:reduce){.env .flap,.env .flapRear,.env .letter,.env .seal,#welcomeSub,#welcomeSub.revealed{transition:none!important}}
+
+/* Broad, viewport-wide charcoal gradient; retain the original artwork. */
+.bg {background:linear-gradient(135deg,#181818 0%,#37332e 48%,#222120 100%);}
+.bg:before {inset:0;width:100%;height:100%;transform:none;background-position:center;background-size:cover;mask-image:none;-webkit-mask-image:none;opacity:.32;}
+body[data-wedding-page="1"] .bg:before {opacity:.85;}
+.bg:after {background:linear-gradient(180deg,rgba(24,24,24,.66) 0%,rgba(24,24,24,.28) 30%,rgba(24,24,24,.13) 55%,rgba(24,24,24,.36) 78%,rgba(24,24,24,.72) 100%);}
+@media(min-aspect-ratio: 4/5){.bg:before{background-size:auto 100%;mask-image:linear-gradient(90deg,transparent 0%,#000 30%,#000 70%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%,#000 70%,transparent 100%);}}
+/* Keep the map readable, with only a narrow soft edge. */
+.mapBlend {mask-image:linear-gradient(to bottom,#000 0%,#000 92%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 92%,transparent 100%);border-radius:8px;}
+.mapBlend iframe {filter:grayscale(.65) invert(.86) sepia(.12) contrast(1.15) brightness(1.2);opacity:1;}
+/* Promote moving elements; no layout changes during the opening. */
+.env .flap,.env .flapRear,.env .letter,.env .seal {will-change:transform;}
+#fxFront {z-index:4!important;}
+
+/* One hinge geometry for both faces; fixed pocket and letter stacking. */
+.env .flapRear,.env .flap {
+  position:absolute; inset:0 0 auto; height:53%;
+  transform-origin:50% 0; transform:rotateX(0deg);
+  transform-style:preserve-3d; clip-path:none; background:none;
+  backface-visibility:visible; filter:none; transition:none;
+}
+.env .flapRear::before,.env .flap::before {
+  content:""; position:absolute; inset:0;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  backface-visibility:hidden;
+}
+.env .flap::before {background:linear-gradient(135deg,#665b4c,#38342e);}
+.env .flapRear::before {background:linear-gradient(145deg,#51483c,#77654e);transform:rotateY(180deg);}
+.env.open .flap,.env.open .flapRear {transform:rotateX(180deg);transition:transform 900ms cubic-bezier(.45,0,.25,1) 140ms;}
+.env.open .letter {transform:translate3d(0,-82%,0);transition:transform 1150ms cubic-bezier(.35,0,.25,1) 720ms;}
+.env .seal {display:flex;align-items:center;justify-content:center;padding:0;font-size:clamp(16px,4vw,23px)!important;line-height:1;letter-spacing:0;white-space:nowrap;box-sizing:border-box;}
+.env .seal span {display:block;transform:translateX(-1px);}
+#welcomeSub.revealed {transition:opacity 450ms ease 1850ms,transform 450ms ease 1850ms;}
+@media(prefers-reduced-motion:reduce){.env.open .flap,.env.open .flapRear,.env.open .letter,#welcomeSub.revealed{transition:none!important;}}
+
+/* Keep calligraphic glyphs, including swashes, inside the seal. */
+.env .seal {container-type:inline-size;display:flex;align-items:center;justify-content:center;padding:0;}
+.env .seal span {font-size:44cqw!important;line-height:1!important;letter-spacing:0!important;white-space:nowrap;transform:translateX(-4%);}
+/* A fixed hinge and continuous letter rise; do not animate layout. */
+.env .flap,.env .flapRear {transition:transform 1050ms cubic-bezier(.4,0,.2,1);}
+.env.open .flap,.env.open .flapRear {transition:transform 1050ms cubic-bezier(.4,0,.2,1) 100ms;}
+.env.open .letter {transition:transform 1250ms cubic-bezier(.3,0,.2,1) 700ms;}
+@media(prefers-reduced-motion:reduce){.bg::before,.bg::after,.env .flap,.env .flapRear,.env.open .flap,.env.open .flapRear,.env.open .letter{transition:none!important;}}
